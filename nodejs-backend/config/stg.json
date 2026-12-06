@@ -1,0 +1,64 @@
+{
+    "host": "localhost",
+    "projectName" : "code-bridge-ambassadors-cc1665",
+    "clientUrl": "http://localhost:3000",
+    "env": "stg",
+    "port": 5030,
+    "paginate": {
+        "default": 1000,
+        "max": 5000
+    },
+    "mongodb": "mongodb://localhost:27017/code-bridge-ambassadors-cc1665-stg",
+    "releasesFolder": "releases",
+    "resourcesFolder": "resources",
+    "passwordReset": {
+        "tokenExpiresIn": "30m",
+        "requestIntervalInMinutes": 5
+    },
+    "verifyEmail": {
+        "tokenExpiresIn": "1d",
+        "requestIntervalInMinutes": 1
+    },
+    "public": "../public/",
+    "authentication": {
+        "entity": "user",
+        "service": "users",
+        "secret": "1b5fc976d0b1b4b0edad9aacd195aac754222f1c399e73165b2fe4608cec0aa8",
+        "authStrategies": ["jwt", "local"],
+        "jwtOptions": {
+            "header": {
+                "type": "access"
+            },
+            "audience": "http://localhost:3000",
+            "issuer": "Code Bridge Sdn Bhd",
+            "algorithm": "HS256",
+            "expiresIn": "1d"
+        },
+        "local": {
+            "usernameField": "email",
+            "passwordField": "password"
+        },
+        "oauth": {
+            "redirect": "/",
+            "auth0": {
+                "key": "<auth0 oauth key>",
+                "secret": "<auth0 oauth secret>",
+                "subdomain": "<auth0 subdomain>",
+                "scope": ["profile", "openid", "email"]
+            }
+        }
+    },
+    "redis": {
+        "host": "localhost",
+        "port": 6379
+    },
+    "passwordPolicy": {
+        "minLength": 6,
+        "maxLength": 128,
+        "uppercase": true,
+        "lowercase": true,
+        "digits": true,
+        "symbols": true,
+        "prohibited": true
+    }
+}
